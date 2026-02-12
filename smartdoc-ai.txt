@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartDoc AI - Auto Installer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .info-box ol {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+
+        .download-section {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(56, 239, 125, 0.3);
+            transition: all 0.3s;
+        }
+
+        .btn-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(56, 239, 125, 0.4);
+        }
+
+        .btn-download:active {
+            transform: translateY(-1px);
+        }
+
+        .status {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .file-list {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .file-list h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin: 5px 0;
+            background: white;
+            border-radius: 6px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .file-item span {
+            margin-left: 10px;
+            color: #666;
+        }
+
+        .instructions {
+            margin-top: 30px;
+            padding: 20px;
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            border-radius: 8px;
+        }
+
+        .instructions h3 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+
+        .instructions ol {
+            margin-left: 20px;
+            line-height: 2;
+            color: #856404;
+        }
+
+        .instructions code {
+            background: #fff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">📄</div>
+        <h1>SmartDoc AI - Auto Installer</h1>
+        <p class="tagline">Download all Chrome Extension files in one click</p>
+
+        <div class="info-box">
+            <h3>📦 What This Will Download:</h3>
+            <ol>
+                <li><strong>manifest.json</strong> - Extension configuration</li>
+                <li><strong>popup.html</strong> - Main user interface</li>
+                <li><strong>popup.css</strong> - Styling</li>
+                <li><strong>popup.js</strong> - Core functionality</li>
+                <li><strong>background.js</strong> - Background service</li>
+                <li><strong>config.js</strong> - API configuration</li>
+            </ol>
+        </div>
+
+        <div class="download-section">
+            <button class="btn-download" onclick="downloadAllFiles()">
+                📥 Download All Files (ZIP)
+            </button>
+        </div>
+
+        <div id="status" class="status"></div>
+
+        <div class="file-list">
+            <h3>✅ Files Included:</h3>
+            <div class="file-item">
+                <span>📄</span>
+                <span><strong>manifest.json</strong> - Chrome Extension manifest</span>
+            </div>
+            <div class="file-item">
+                <span>🌐</span>
+                <span><strong>popup.html</strong> - User interface (450 lines)</span>
+            </div>
+            <div class="file-item">
+                <span>🎨</span>
+                <span><strong>popup.css</strong> - Styling (300+ lines)</span>
+            </div>
+            <div class="file-item">
+                <span>⚙️</span>
+                <span><strong>popup.js</strong> - Main logic (500+ lines)</span>
+            </div>
+            <div class="file-item">
+                <span>🔧</span>
+                <span><strong>background.js</strong> - Background worker</span>
+            </div>
+            <div class="file-item">
+                <span>🔑</span>
+                <span><strong>config.js</strong> - API keys configuration</span>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>📋 After Downloading:</h3>
+            <ol>
+                <li>Extract the ZIP file to your Desktop</li>
+                <li>Open Chrome and go to <code>chrome://extensions/</code></li>
+                <li>Enable <strong>"Developer mode"</strong> (top right toggle)</li>
+                <li>Click <strong>"Load unpacked"</strong></li>
+                <li>Select the <code>smartdoc-ai</code> folder</li>
+                <li>Your extension is now installed! 🎉</li>
+            </ol>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    
+    <script>
+        const files = {
+            'manifest.json': `{
+  "manifest_version": 3,
+  "name": "SmartDoc AI",
+  "version": "1.0.0",
+  "description": "Generate professional documents instantly with AI - Essays, CVs, Business Letters & More",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://api.openai.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "images/icon16.png",
+      "48": "images/icon48.png",
+      "128": "images/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "images/icon16.png",
+    "48": "images/icon48.png",
+    "128": "images/icon128.png"
+  }
+}`,
+
+            'config.js': `// SmartDoc AI Configuration
+const CONFIG = {
+  // Get your OpenAI API key from: https://platform.openai.com/api-keys
+  OPENAI_API_KEY: 'YOUR_OPENAI_API_KEY_HERE',
+  
+  // OpenAI API endpoint
+  OPENAI_API_URL: 'https://api.openai.com/v1/chat/completions',
+  
+  // Model to use (gpt-3.5-turbo is cheaper, gpt-4 is better)
+  OPENAI_MODEL: 'gpt-3.5-turbo',
+  
+  // Firebase configuration (optional - for user management)
+  FIREBASE_CONFIG: {
+    apiKey: "YOUR_FIREBASE_API_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT.appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  },
+  
+  // Stripe configuration (optional - for payments)
+  STRIPE_PUBLISHABLE_KEY: 'YOUR_STRIPE_PUBLISHABLE_KEY',
+  PAYMENT_URL: 'https://buy.stripe.com/your-payment-link',
+  
+  // Plan limits
+  FREE_LIMIT: 2,
+  BASIC_LIMIT: 15,
+  PREMIUM_LIMIT: -1 // -1 means unlimited
+};`,
+
+            'popup.html': `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartDoc AI</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen" class="screen">
+      <div class="logo">📄 SmartDoc AI</div>
+      <p class="tagline">Generate professional documents in seconds</p>
+      <button id="login-btn" class="btn-primary">Get Started (Demo Mode)</button>
+      <p class="footer-text">Free plan: 2 documents/month</p>
+    </div>
+
+    <!-- MAIN APP SCREEN -->
+    <div id="app-screen" class="screen hidden">
+      
+      <!-- Header -->
+      <div class="header">
+        <div class="logo-small">📄 SmartDoc AI</div>
+        <button id="logout-btn" class="btn-logout">Logout</button>
+      </div>
+
+      <!-- Subscription Info -->
+      <div class="subscription-bar">
+        <span id="plan-badge" class="badge badge-free">FREE PLAN</span>
+        <span id="docs-remaining">2 docs left</span>
+      </div>
+
+      <!-- Document Type Selection -->
+      <div class="form-section">
+        <label for="doc-type">📋 Document Type</label>
+        <select id="doc-type" class="input-field">
+          <optgroup label="Free Documents">
+            <option value="essay">📝 Essay Helper</option>
+            <option value="assignment">📚 Assignment Rewriter</option>
+            <option value="scholarship">🎓 Scholarship Letter</option>
+            <option value="resume">💼 CV/Resume Writer</option>
+          </optgroup>
+          <optgroup label="Premium Documents ⭐">
+            <option value="proposal">📊 Business Proposal</option>
+            <option value="complaint">📢 Complaint Letter</option>
+            <option value="demand">⚖️ Demand Letter</option>
+            <option value="contract">📜 Contract Draft</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <!-- User Details Form -->
+      <div class="form-section">
+        <label for="user-name">👤 Your Name</label>
+        <input type="text" id="user-name" class="input-field" placeholder="John Doe">
+      </div>
+
+      <div class="form-section">
+        <label for="topic">💡 Topic/Title</label>
+        <input type="text" id="topic" class="input-field" placeholder="e.g., The Impact of Climate Change">
+      </div>
+
+      <div class="form-section">
+        <label for="details">📝 Additional Details</label>
+        <textarea id="details" class="input-field textarea" placeholder="Provide any specific requirements, key points, or context..."></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-section half">
+          <label for="tone">🎭 Tone</label>
+          <select id="tone" class="input-field">
+            <option value="professional">Professional</option>
+            <option value="academic">Academic</option>
+            <option value="casual">Casual</option>
+            <option value="formal">Formal</option>
+            <option value="persuasive">Persuasive</option>
+          </select>
+        </div>
+
+        <div class="form-section half">
+          <label for="length">📏 Length</label>
+          <select id="length" class="input-field">
+            <option value="short">Short (250-500 words)</option>
+            <option value="medium">Medium (500-1000 words)</option>
+            <option value="long">Long (1000-1500 words)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Generate Button -->
+      <button id="generate-btn" class="btn-generate">
+        ✨ Generate Document
+      </button>
+
+      <!-- Loading State -->
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Generating your document...</p>
+      </div>
+
+      <!-- Result Section -->
+      <div id="result-section" class="result-section hidden">
+        <div class="result-header">
+          <h3>✅ Your Document is Ready!</h3>
+        </div>
+        
+        <div id="document-output" class="document-output"></div>
+
+        <div class="action-buttons">
+          <button id="copy-btn" class="btn-action">📋 Copy Text</button>
+          <button id="download-btn" class="btn-action">💾 Download TXT</button>
+        </div>
+
+        <button id="new-doc-btn" class="btn-secondary">Create New Document</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  
